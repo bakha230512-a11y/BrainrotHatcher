@@ -1,0 +1,30 @@
+
+create table if not exists players (
+  id bigint primary key,
+  username text,
+  coins bigint not null default 1000,
+  created_at timestamptz default now()
+);
+
+create table if not exists brainrots (
+  id uuid primary key default gen_random_uuid(),
+  player_id bigint references players(id),
+  name text not null,
+  rarity text not null,
+  created_at timestamptz default now()
+);
+
+create table if not exists transactions (
+  id uuid primary key default gen_random_uuid(),
+  player_id bigint references players(id),
+  amount bigint not null,
+  type text not null,
+  created_at timestamptz default now()
+);
+
+create table if not exists upgrade_history (
+  id uuid primary key default gen_random_uuid(),
+  player_id bigint references players(id),
+  success boolean not null,
+  created_at timestamptz default now()
+);
