@@ -86,7 +86,7 @@ const multipliers = [1.5, 2, 3, 5, 10, 30];
 const chances = [30, 50, 75];
 
 export default function App() {
-  const [coins, setCoins] = useState(0);
+  const [coins, setCoins] = useState(1000);
   const [tab, setTab] = useState<Tab>("home");
   const [inventory, setInventory] = useState<Brainrot[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
