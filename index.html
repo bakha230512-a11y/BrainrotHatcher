@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -5,124 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100d1c">
   <title>BRAINROT Hatcher</title>
-  <link rel="stylesheet" href="style.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
-  <div class="app">
-
-    <header class="header">
-      <div class="logo">
-        <span class="logo-icon">🥚</span>
-        <div>
-          <h1>BRAINROT <span>HATCHER</span></h1>
-          <p>Собери свою коллекцию Brainrot</p>
-        </div>
-      </div>
-      <div class="balance">
-        <span>🪙</span>
-        <b id="balance">0</b>
-      </div>
-    </header>
-
-    <main>
-      <section id="home" class="page active">
-        <div class="welcome">
-          <h2>Добро пожаловать!</h2>
-          <p>Открывай кейсы и собирай редких персонажей.</p>
-        </div>
-        <div class="stats">
-          <div class="stat">
-            <span>🪙</span>
-            <b id="homeBalance">1000</b>
-            <small>Монеты</small>
-          </div>
-          <div class="stat">
-            <span>🎒</span>
-            <b id="inventoryCount">0</b>
-            <small>Персонажи</small>
-          </div>
-        </div>
-        <h2>Популярные кейсы</h2>
-        <div id="featuredCases" class="case-grid"></div>
-      </section>
-
-      <section id="cases" class="page">
-        <h2>🥚 Все кейсы</h2>
-        <p class="subtitle">Выбирай кейс и пробуй получить Brainrot!</p>
-        <div id="caseList" class="case-grid"></div>
-      </section>
-
-      <section id="upgrader" class="page">
-        <h2>⚡ Апгрейдер</h2>
-        <p class="subtitle">Выбери персонажа и множитель.</p>
-
-        <div class="upgrade-box">
-          <div id="upgradeSelected" class="upgrade-selected">
-            Выбери Brainrot из инвентаря
-          </div>
-
-          <h3>Множитель</h3>
-          <div class="upgrade-options">
-            <button data-mult="1.5">1.5×</button>
-            <button data-mult="2">2×</button>
-            <button data-mult="3">3×</button>
-            <button data-mult="5">5×</button>
-            <button data-mult="10">10×</button>
-            <button data-mult="30">30×</button>
-          </div>
-
-          <h3>Шанс успеха</h3>
-          <div class="chance-options">
-            <button data-chance="30">30%</button>
-            <button data-chance="50">50%</button>
-            <button data-chance="75">75%</button>
-          </div>
-
-          <button id="upgradeButton" class="main-button">
-            УЛУЧШИТЬ БЕСПЛАТНО
-          </button>
-          <p class="warning">При неудаче выбранный Brainrot исчезнет.</p>
-          <p id="upgradeResult"></p>
-        </div>
-      </section>
-
-      <section id="inventory" class="page">
-        <h2>🎒 Инвентарь</h2>
-        <div id="inventoryList" class="inventory-grid"></div>
-      </section>
-
-      <section id="bonuses" class="page">
-        <h2>🎁 Бонусы</h2>
-        <div class="bonus-list">
-          <div class="bonus-card">
-            <h3>📢 Подписка на канал</h3>
-            <p>Подпишись на @brainrothatcher и получи кейс.</p>
-            <button id="channelBonus">Получить кейс</button>
-          </div>
-          <div class="bonus-card">
-            <h3>👥 Реферальный код</h3>
-            <p>Получи бонус за приглашение друзей.</p>
-            <button id="referralBonus">Реферальный бонус</button>
-          </div>
-          <div class="bonus-card">
-            <h3>🤖 Добавь бота</h3>
-            <p>Добавь @brainrothatcherbot в свой профиль.</p>
-            <button id="botBonus">Получить бонус</button>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <nav class="navigation">
-      <button data-page="home">🏠<small>Главная</small></button>
-      <button data-page="cases">🥚<small>Кейсы</small></button>
-      <button data-page="upgrader">⚡<small>Апгрейд</small></button>
-      <button data-page="inventory">🎒<small>Инвентарь</small></button>
-      <button data-page="bonuses">🎁<small>Бонусы</small></button>
-    </nav>
-
-  </div>
-  <script src="app.js"></script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
