@@ -5,53 +5,262 @@
 
 body {
   margin: 0;
-  background: #10091d;
-  color: white;
+  background: #0c0916;
+  color: #fff;
   font-family: Arial, sans-serif;
 }
 
 .app {
-  max-width: 600px;
+  max-width: 650px;
   margin: auto;
-  padding: 25px 16px;
+  padding: 16px;
+  padding-bottom: 100px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 35px;
 }
 
 h1 {
-  text-align: center;
-  color: #c084fc;
-  font-size: 30px;
+  font-size: 16px;
+  margin: 0;
 }
 
-.subtitle {
-  text-align: center;
-  color: #aaa;
+h1 span {
+  color: #a855f7;
 }
 
-.balance, .panel {
-  background: #211431;
-  border: 1px solid #49305f;
-  border-radius: 18px;
-  padding: 20px;
-  margin-top: 20px;
+.logo p, .subtitle {
+  color: #928ba5;
+  font-size: 12px;
+}
+
+.balance, .stat, .upgrade-box, .bonus-card {
+  background: #191329;
+  border: 1px solid #35244d;
+  border-radius: 14px;
+  padding: 14px;
 }
 
 .balance {
+  white-space: nowrap;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.welcome {
+  background: linear-gradient(135deg, #54238c, #21143f);
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.welcome h2 {
+  margin-top: 0;
+}
+
+.welcome p {
+  color: #ded0f5;
+  font-size: 13px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.stat span {
+  font-size: 23px;
+}
+
+.stat b {
+  font-size: 22px;
+}
+
+.stat small {
+  color: #9c91af;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+.case-grid, .inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.case-card, .brainrot-card {
+  background: #191329;
+  border: 1px solid #392650;
+  border-radius: 15px;
+  padding: 15px 10px;
   text-align: center;
 }
 
-.balance h2 {
-  color: #d8b4fe;
-  font-size: 32px;
+.case-icon {
+  font-size: 42px;
+  margin: 10px;
+}
+
+.case-card h3, .brainrot-card h3 {
+  font-size: 14px;
+}
+
+.case-card p, .brainrot-card p {
+  color: #b5a9c8;
+  font-size: 12px;
 }
 
 button {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 12px;
-  background: #9333ea;
+  cursor: pointer;
   color: white;
-  font-size: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #54268a;
+  padding: 11px;
   font-weight: bold;
-  margin-top: 12px;
+}
+
+.case-card button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.navigation {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  justify-content: space-around;
+  background: #171121;
+  border-top: 1px solid #392650;
+  padding: 10px 3px;
+  z-index: 10;
+}
+
+.navigation button {
+  background: transparent;
+  font-size: 19px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 7px;
+}
+
+.navigation small {
+  font-size: 10px;
+  color: #b9adc9;
+}
+
+.upgrade-box {
+  margin-top: 15px;
+}
+
+.upgrade-selected {
+  padding: 20px;
+  background: #25183a;
+  border-radius: 12px;
+  text-align: center;
+  color: #c9a7ff;
+}
+
+.upgrade-options, .chance-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin: 12px 0 20px;
+}
+
+.upgrade-options button, .chance-options button {
+  background: #302044;
+  border: 1px solid #65418c;
+}
+
+.upgrade-options button.selected, .chance-options button.selected {
+  background: #8b43d1;
+  border-color: #d7b2ff;
+}
+
+.main-button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(90deg, #7838bd, #a34de2);
+}
+
+.warning {
+  color: #e7a3a3;
+  font-size: 11px;
+  text-align: center;
+}
+
+#upgradeResult {
+  text-align: center;
+  font-weight: bold;
+}
+
+.bonus-list {
+  display: grid;
+  gap: 14px;
+}
+
+.bonus-card h3 {
+  margin-top: 0;
+}
+
+.bonus-card p {
+  color: #b8abc9;
+  font-size: 13px;
+}
+
+.bonus-card button {
+  width: 100%;
+}
+
+@media (max-width: 360px) {
+  .app {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .navigation small {
+    font-size: 9px;
+  }
 }
